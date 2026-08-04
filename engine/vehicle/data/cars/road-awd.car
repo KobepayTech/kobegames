@@ -1,0 +1,99 @@
+# Road-going all-wheel-drive hatch.
+#
+# A deliberate contrast to gt-reference: heavier, softer, front-biased weight,
+# treaded tires instead of slicks, and essentially no aerodynamic downforce. It
+# exists so the scenarios are exercised across a wide part of the parameter space
+# rather than only on one car, and so regressions that only show up on a soft
+# setup have somewhere to show up.
+
+name = road-awd
+mass        = 1520
+inertiaX    = 480
+inertiaY    = 2200
+inertiaZ    = 2350
+cogHeight   = 0.52
+substepRate = 1000
+
+geometry.wheelbase   = 2.64
+geometry.track        = 1.55
+geometry.frontWeight = 0.60
+
+# Soft by race standards: about 1.5 Hz front, 1.7 Hz rear.
+susp.front.springRate = 40500
+susp.rear.springRate  = 34600
+susp.front.antiRoll   = 12000
+susp.rear.antiRoll    = 7000
+susp.front.maxTravel  = 0.19
+susp.rear.maxTravel   = 0.19
+susp.front.restLength = 0.36
+susp.rear.restLength  = 0.36
+
+susp.front.camber     = -1.0
+susp.rear.camber      = -1.4
+susp.front.camberGain = -0.30
+susp.rear.camberGain  = -0.25
+susp.front.toe        = 0.05
+susp.rear.toe         = 0.10
+
+susp.front.wheelRadius  = 0.335
+susp.rear.wheelRadius   = 0.335
+susp.front.wheelInertia = 1.6
+susp.rear.wheelInertia  = 1.6
+
+damper.front.bumpSlow    = 2400
+damper.front.reboundSlow = 3600
+damper.rear.bumpSlow     = 2100
+damper.rear.reboundSlow  = 3200
+
+# A road tire: lower peak grip, softer stiffness, longer relaxation, and it gives
+# up more gently than a slick does.
+tire.front.FNOMIN = 4400
+tire.rear.FNOMIN  = 4400
+tire.front.PDX1   = 1.05
+tire.rear.PDX1    = 1.05
+tire.front.PDY1   = 1.00
+tire.rear.PDY1    = 1.00
+tire.front.PKX1   = 20
+tire.rear.PKX1    = 20
+tire.front.PKY1   = 22
+tire.rear.PKY1    = 22
+tire.front.sigmaY = 0.60
+tire.rear.sigmaY  = 0.60
+tire.front.rr0    = 0.014
+tire.rear.rr0     = 0.014
+
+aero.dragArea      = 0.72
+aero.frontLiftArea = 0.05
+aero.rearLiftArea  = 0.08
+aero.refRideHeight = 0.14
+
+brakes.maxTorque = 6200
+brakes.bias      = 0.68
+
+steering.maxAngle       = 35
+steering.ackermann      = 0.9
+steering.speedReduction = 0.35
+
+aids.abs             = true
+aids.tractionControl = true
+
+engine.torque = 1000:180, 1800:340, 2500:380, 4000:380, 5200:350, 6200:300, 6800:250
+engine.idleRpm    = 800
+engine.limiterRpm = 6500
+engine.maxRpm     = 6900
+engine.inertia    = 0.32
+
+clutch.maxTorque = 700
+
+gearbox.ratios     = 3.40, 2.05, 1.40, 1.03, 0.82, 0.68
+gearbox.finalDrive = 4.10
+gearbox.shiftTime  = 0.25
+gearbox.efficiency = 0.90
+
+# Front-biased all-wheel drive with an open front and a viscous centre feel from
+# the rear coupling.
+drive.layout      = awd
+drive.frontSplit  = 0.60
+diff.front.type   = open
+diff.rear.type    = viscous
+diff.rear.viscous = 40

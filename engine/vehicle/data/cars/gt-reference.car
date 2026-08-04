@@ -1,0 +1,126 @@
+# GT reference car.
+#
+# Reproduces VehicleConfig::defaultGT() as a text setup, so the file format has a
+# worked example and the built-in default has something to be diffed against.
+#
+# Format: one `key = value` per line, `#` starts a comment. Angles are degrees.
+# `kv-harness --list-params` prints every key this loader understands.
+#
+# Order matters in one place only: geometry.* rebuilds all four corners from
+# wheelbase, track and weight distribution, so anything under susp.* or damper.*
+# must come after it. The loader enforces this by applying geometry first.
+
+name = gt-reference
+mass          = 1280      # kg, including unsprung
+inertiaX      = 620       # roll,  kg.m^2
+inertiaY      = 1720      # pitch
+inertiaZ      = 1900      # yaw
+cogHeight     = 0.28      # m
+substepRate   = 1000      # Hz of the internal fixed step
+
+geometry.wheelbase   = 2.70
+geometry.track       = 1.62
+geometry.frontWeight = 0.45
+
+# --- Suspension ---------------------------------------------------------------
+# Rates below come from 3.15 Hz front / 3.45 Hz rear ride frequencies at the
+# static corner masses. Stated explicitly here so a change is visible in a diff.
+susp.front.springRate = 112820
+susp.rear.springRate  = 165400
+susp.front.antiRoll   = 42872
+susp.rear.antiRoll    = 49620
+susp.front.restLength = 0.32
+susp.rear.restLength  = 0.32
+susp.front.maxTravel  = 0.14
+susp.rear.maxTravel   = 0.14
+
+susp.front.camber     = -3.6
+susp.rear.camber      = -2.4
+susp.front.camberGain = -0.55
+susp.rear.camberGain  = -0.40
+susp.front.toe        = -0.08   # negative is toe-out: sharper turn-in
+susp.rear.toe         = 0.15    # toe-in at the rear buys straight-line stability
+
+susp.front.wheelRadius  = 0.325
+susp.rear.wheelRadius   = 0.340
+susp.front.wheelInertia = 1.25
+susp.rear.wheelInertia  = 1.45
+susp.rear.handbrakeShare = 0.5
+
+# Digressive dampers: steep below the knee for platform control, shallow above it
+# so kerbs and bumps do not spike the contact patch.
+damper.front.bumpSlow    = 4080
+damper.front.bumpFast    = 1700
+damper.front.reboundSlow = 6800
+damper.front.reboundFast = 2606
+damper.rear.bumpSlow     = 5473
+damper.rear.bumpFast     = 2280
+damper.rear.reboundSlow  = 9122
+damper.rear.reboundFast  = 3497
+
+# --- Tires --------------------------------------------------------------------
+# Slick-like Magic Formula coefficients. Rears are wider, so they carry a higher
+# nominal load and make slightly more peak grip.
+tire.front.FNOMIN = 3800
+tire.rear.FNOMIN  = 4400
+tire.front.PDX1   = 1.28
+tire.rear.PDX1    = 1.34
+tire.front.PDY1   = 1.24
+tire.rear.PDY1    = 1.28
+tire.front.PDX2   = -0.10
+tire.rear.PDX2    = -0.10
+tire.front.PDY2   = -0.12
+tire.rear.PDY2    = -0.12
+tire.front.sigmaX = 0.20
+tire.rear.sigmaX  = 0.20
+tire.front.sigmaY = 0.45
+tire.rear.sigmaY  = 0.45
+
+# --- Aerodynamics -------------------------------------------------------------
+# Around 520 kg of downforce at 200 kph, rear-biased.
+aero.dragArea       = 1.05
+aero.frontLiftArea  = 1.05
+aero.rearLiftArea   = 1.65
+aero.copHeight      = 0.22
+aero.refRideHeight  = 0.060
+
+# --- Brakes and steering ------------------------------------------------------
+brakes.maxTorque       = 8000
+brakes.bias            = 0.62
+brakes.handbrakeTorque = 3200
+
+steering.maxAngle      = 30
+steering.ackermann     = 0.65
+steering.speedReduction = 0.55
+steering.rackSpeed     = 6.0
+
+# --- Driver aids --------------------------------------------------------------
+aids.abs             = true
+aids.absTargetSlip   = 0.12
+aids.absMinPressure  = 0.25
+aids.tractionControl = true
+aids.tcTargetSlip    = 0.14
+
+# --- Powertrain ---------------------------------------------------------------
+# Roughly 490 hp at 7000 rpm.
+engine.torque = 1000:320, 2000:400, 3000:450, 4000:490, 5000:510, 6000:520, 6500:515, 7000:500, 7500:470, 8000:430, 8600:370
+engine.idleRpm    = 1150
+engine.limiterRpm = 8200
+engine.maxRpm     = 8600
+engine.inertia    = 0.24
+
+clutch.maxTorque = 1600
+
+gearbox.ratios     = 2.90, 2.10, 1.65, 1.36, 1.10, 0.88
+gearbox.finalDrive = 3.90
+gearbox.shiftTime  = 0.05
+gearbox.efficiency = 0.94
+
+drive.layout = rwd
+
+# Ramp angles are the single biggest handling knob on a rear-drive racer: power
+# ramp controls corner exit, coast ramp controls how the car rotates on entry.
+diff.rear.type      = lsd
+diff.rear.preload   = 80
+diff.rear.powerRamp = 0.45
+diff.rear.coastRamp = 0.25
